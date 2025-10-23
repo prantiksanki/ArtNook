@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root styling */
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tailwind custom layers */
+@layer base {
+  body {
+    @apply bg-beige-100 text-dark-400 font-josefin;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold font-josefin text-dark-500;
+  }
+
+  a {
+    @apply transition-colors duration-300 text-dark-300 hover:text-accent-400;
+    text-decoration: none;
+  }
+
+  button {
+    @apply transition-all duration-300 font-josefin;
+  }
+}
+
+@layer components {
+  /* Font classes */
+  .font-josefin {
+    font-family: 'Josefin Sans', sans-serif;
+  }
+
+  .font-cedarville {
+    font-family: 'Cedarville Cursive', cursive;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 font-medium text-white transition-all duration-300 transform rounded-lg bg-accent-400 hover:bg-accent-500 hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 font-medium transition-all duration-300 bg-transparent border-2 rounded-lg border-dark-300 text-dark-400 hover:bg-dark-300 hover:text-white;
+  }
+
+  /* Card styles */
+  .card {
+    @apply transition-all duration-300 shadow-lg bg-white/80 backdrop-blur-sm rounded-xl hover:shadow-xl;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-warm {
+    background: linear-gradient(135deg, #f5f5dc 0%, #f0e68c 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%);
+  }
+
+  /* Text gradients */
+  .text-gradient {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounceGentle 2s infinite;
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-transform duration-300 transform hover:scale-105;
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-300 hover:shadow-lg hover:shadow-accent-200/50;
+  }
+}
